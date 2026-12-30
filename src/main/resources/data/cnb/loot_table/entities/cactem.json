@@ -6,12 +6,12 @@
       "entries": [
         {
           "type": "minecraft:item",
-          "functions": [
+          "modifier": [
             {
-              "function": "minecraft:set_count",
+              "type": "minecraft:set_count",
               "count": {
                 "n": 1,
-                "p": 0.20,
+                "p": 0.2,
                 "type": "minecraft:binomial"
               }
             }
