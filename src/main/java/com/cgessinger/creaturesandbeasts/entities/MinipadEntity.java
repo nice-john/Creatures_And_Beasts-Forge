@@ -1,5 +1,6 @@
 package com.cgessinger.creaturesandbeasts.entities;
 
+import net.minecraft.world.entity.ai.control.StandardLookControl;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.storage.ValueOutput;
 import net.minecraft.world.level.storage.ValueInput;
@@ -28,7 +29,6 @@ import net.minecraft.world.entity.EntitySpawnReason;
 import net.minecraft.world.entity.SpawnGroupData;
 import net.minecraft.world.entity.ai.attributes.AttributeSupplier;
 import net.minecraft.world.entity.ai.attributes.Attributes;
-import net.minecraft.world.entity.ai.control.LookControl;
 import net.minecraft.world.entity.ai.goal.FloatGoal;
 import net.minecraft.world.entity.ai.goal.LookAtPlayerGoal;
 import net.minecraft.world.entity.ai.goal.PanicGoal;
@@ -80,7 +80,7 @@ public class MinipadEntity extends Animal implements IShearable, GeoEntity {
         this.shearedTimer = 0;
         this.setPathfindingMalus(PathType.WATER, 0.0F);
 
-        this.lookControl = new LookControl(this) {
+        this.lookControl = new StandardLookControl(this) {
             @Override
             public void tick() {
                 if (MinipadEntity.this.shouldLookAround()) {
@@ -220,14 +220,6 @@ public class MinipadEntity extends Animal implements IShearable, GeoEntity {
     @Override
     public boolean canBeCollidedWith(@Nullable Entity other) {
         return this.isAlive();
-    }
-
-    // 1.21 made canBreatheUnderwater() final on LivingEntity. NeoForge's replacement is the
-    // FluidType extension: an entity can declare it doesn't drown in a given fluid type.
-    @Override
-    public boolean canDrownInFluidType(net.neoforged.neoforge.fluids.FluidType type) {
-        if (type == net.neoforged.neoforge.common.NeoForgeMod.WATER_TYPE.value()) return false;
-        return super.canDrownInFluidType(type);
     }
 
     @Override

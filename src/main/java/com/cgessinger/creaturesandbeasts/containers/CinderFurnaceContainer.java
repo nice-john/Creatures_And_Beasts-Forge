@@ -44,17 +44,17 @@ public class CinderFurnaceContainer extends AbstractContainerMenu {
         this.container = container;
         this.data = data;
         this.level = inventory.player.level();
-        this.addSlot(new Slot(container, INGREDIENT_SLOT, 56, 17));
+        this.addSlot(new Slot(container, INGREDIENT_SLOT, 56, 17, Slot.Section.INPUT));
         this.addSlot(new CinderFurnaceResultSlot(inventory.player, container, RESULT_SLOT, 116, 35));
 
         for (int i = 0; i < 3; ++i) {
             for (int j = 0; j < 9; ++j) {
-                this.addSlot(new Slot(inventory, j + i * 9 + 9, 8 + j * 18, 84 + i * 18));
+                this.addSlot(new Slot(inventory, j + i * 9 + 9, 8 + j * 18, 84 + i * 18, Slot.Section.INVENTORY));
             }
         }
 
         for (int k = 0; k < 9; ++k) {
-            this.addSlot(new Slot(inventory, k, 8 + k * 18, 142));
+            this.addSlot(new Slot(inventory, k, 8 + k * 18, 142, Slot.Section.HOTBAR));
         }
 
         this.addDataSlots(data);
@@ -127,7 +127,7 @@ public class CinderFurnaceContainer extends AbstractContainerMenu {
         private int removeCount;
 
         public CinderFurnaceResultSlot(Player player, Container container, int index, int x, int y) {
-            super(container, index, x, y);
+            super(container, index, x, y, Slot.Section.RESULT);
             this.player = player;
         }
 

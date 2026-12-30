@@ -1,5 +1,6 @@
 package com.cgessinger.creaturesandbeasts;
 
+import net.neoforged.fml.loading.FMLEnvironment;
 import com.cgessinger.creaturesandbeasts.client.CNBClient;
 import com.cgessinger.creaturesandbeasts.config.CNBConfig;
 import com.cgessinger.creaturesandbeasts.events.CNBEvents;
@@ -53,6 +54,9 @@ public class CreaturesAndBeasts {
         CNBLootModifiers.LOOT_MODIFIERS.register(eventBus);
         CNBBiomeModifiers.BIOME_MODIFIERS.register(eventBus);
         CNBCreativeTabs.CREATIVE_TABS.register(eventBus);
+        if (FMLEnvironment.getDist() == Dist.CLIENT) {
+            com.cgessinger.creaturesandbeasts.events.ClientEvents.register(eventBus);
+        }
 
         CNBSporelingTypes.registerAll();
         CNBLizardTypes.registerAll();

@@ -1,5 +1,6 @@
 package com.cgessinger.creaturesandbeasts.init;
 
+import net.minecraft.core.dispenser.DispenseBehaviorIds;
 import com.cgessinger.creaturesandbeasts.CreaturesAndBeasts;
 import com.cgessinger.creaturesandbeasts.items.CinderFurnaceItem;
 import com.cgessinger.creaturesandbeasts.items.CinderSwordItem;
@@ -109,37 +110,37 @@ public class CNBItems {
 
     // Spawn Eggs (the egg sprites are custom, untinted models)
     public static final DeferredItem<SpawnEggItem> GREBE_SPAWN_EGG = ITEMS.registerItem("little_grebe_spawn_egg",
-            SpawnEggItem::new, p -> p.spawnEgg(CNBEntityTypes.LITTLE_GREBE.get()));
+            SpawnEggItem::new, p -> p.spawns(CNBEntityTypes.LITTLE_GREBE.get()).dispensed(DispenseBehaviorIds.SPAWN_EGG));
     public static final DeferredItem<SpawnEggItem> CINDERSHELL_SPAWN_EGG = ITEMS.registerItem("cindershell_spawn_egg",
-            SpawnEggItem::new, p -> p.spawnEgg(CNBEntityTypes.CINDERSHELL.get()));
+            SpawnEggItem::new, p -> p.spawns(CNBEntityTypes.CINDERSHELL.get()).dispensed(DispenseBehaviorIds.SPAWN_EGG));
     public static final DeferredItem<SpawnEggItem> LILYTAD_SPAWN_EGG = ITEMS.registerItem("lilytad_spawn_egg",
-            SpawnEggItem::new, p -> p.spawnEgg(CNBEntityTypes.LILYTAD.get()));
+            SpawnEggItem::new, p -> p.spawns(CNBEntityTypes.LILYTAD.get()).dispensed(DispenseBehaviorIds.SPAWN_EGG));
     public static final DeferredItem<SpawnEggItem> YETI_SPAWN_EGG = ITEMS.registerItem("yeti_spawn_egg",
-            SpawnEggItem::new, p -> p.spawnEgg(CNBEntityTypes.YETI.get()));
+            SpawnEggItem::new, p -> p.spawns(CNBEntityTypes.YETI.get()).dispensed(DispenseBehaviorIds.SPAWN_EGG));
     public static final DeferredItem<SpawnEggItem> MINIPAD_SPAWN_EGG = ITEMS.registerItem("minipad_spawn_egg",
-            SpawnEggItem::new, p -> p.spawnEgg(CNBEntityTypes.MINIPAD.get()));
+            SpawnEggItem::new, p -> p.spawns(CNBEntityTypes.MINIPAD.get()).dispensed(DispenseBehaviorIds.SPAWN_EGG));
     public static final DeferredItem<SpawnEggItem> LIZARD_SPAWN_EGG = ITEMS.registerItem("lizard_spawn_egg",
-            SpawnEggItem::new, p -> p.spawnEgg(CNBEntityTypes.LIZARD.get()));
+            SpawnEggItem::new, p -> p.spawns(CNBEntityTypes.LIZARD.get()).dispensed(DispenseBehaviorIds.SPAWN_EGG));
     public static final DeferredItem<SpawnEggItem> END_WHALE_SPAWN_EGG = ITEMS.registerItem("end_whale_spawn_egg",
-            SpawnEggItem::new, p -> p.spawnEgg(CNBEntityTypes.END_WHALE.get()));
+            SpawnEggItem::new, p -> p.spawns(CNBEntityTypes.END_WHALE.get()).dispensed(DispenseBehaviorIds.SPAWN_EGG));
     public static final DeferredItem<SpawnEggItem> CACTEM_SPAWN_EGG = ITEMS.registerItem("cactem_spawn_egg",
-            SpawnEggItem::new, p -> p.spawnEgg(CNBEntityTypes.CACTEM.get()));
+            SpawnEggItem::new, p -> p.spawns(CNBEntityTypes.CACTEM.get()).dispensed(DispenseBehaviorIds.SPAWN_EGG));
 
     public static final DeferredItem<LizardItem> LIZARD_ITEM_DESERT = ITEMS.registerItem("lizard_item_desert",
-            props -> new LizardItem(props, CNBLizardTypes.DESERT), p -> p.spawnEgg(CNBEntityTypes.LIZARD.get()));
+            props -> new LizardItem(props, CNBLizardTypes.DESERT), p -> p.spawns(CNBEntityTypes.LIZARD.get()).dispensed(DispenseBehaviorIds.SPAWN_EGG));
     public static final DeferredItem<LizardItem> LIZARD_ITEM_DESERT_2 = ITEMS.registerItem("lizard_item_desert_2",
-            props -> new LizardItem(props, CNBLizardTypes.DESERT_2), p -> p.spawnEgg(CNBEntityTypes.LIZARD.get()));
+            props -> new LizardItem(props, CNBLizardTypes.DESERT_2), p -> p.spawns(CNBEntityTypes.LIZARD.get()).dispensed(DispenseBehaviorIds.SPAWN_EGG));
     public static final DeferredItem<LizardItem> LIZARD_ITEM_JUNGLE = ITEMS.registerItem("lizard_item_jungle",
-            props -> new LizardItem(props, CNBLizardTypes.JUNGLE), p -> p.spawnEgg(CNBEntityTypes.LIZARD.get()));
+            props -> new LizardItem(props, CNBLizardTypes.JUNGLE), p -> p.spawns(CNBEntityTypes.LIZARD.get()).dispensed(DispenseBehaviorIds.SPAWN_EGG));
     public static final DeferredItem<LizardItem> LIZARD_ITEM_JUNGLE_2 = ITEMS.registerItem("lizard_item_jungle_2",
-            props -> new LizardItem(props, CNBLizardTypes.JUNGLE_2), p -> p.spawnEgg(CNBEntityTypes.LIZARD.get()));
+            props -> new LizardItem(props, CNBLizardTypes.JUNGLE_2), p -> p.spawns(CNBEntityTypes.LIZARD.get()).dispensed(DispenseBehaviorIds.SPAWN_EGG));
     public static final DeferredItem<LizardItem> LIZARD_ITEM_MUSHROOM = ITEMS.registerItem("lizard_item_mushroom",
-            props -> new LizardItem(props, CNBLizardTypes.MUSHROOM), p -> p.spawnEgg(CNBEntityTypes.LIZARD.get()));
+            props -> new LizardItem(props, CNBLizardTypes.MUSHROOM), p -> p.spawns(CNBEntityTypes.LIZARD.get()).dispensed(DispenseBehaviorIds.SPAWN_EGG));
 
     public static final DeferredItem<SporelingSpawnEggItem> SPORELING_OVERWORLD_EGG = ITEMS.registerItem("sporeling_overworld_egg",
-            props -> new SporelingSpawnEggItem(props, "Overworld"), p -> p.spawnEgg(CNBEntityTypes.SPORELING.get()));
+            props -> new SporelingSpawnEggItem(props, "Overworld"), p -> p.spawns(CNBEntityTypes.SPORELING.get()).dispensed(DispenseBehaviorIds.SPAWN_EGG));
     public static final DeferredItem<SporelingSpawnEggItem> SPORELING_NETHER_EGG = ITEMS.registerItem("sporeling_nether_egg",
-            props -> new SporelingSpawnEggItem(props, "Nether"), p -> p.spawnEgg(CNBEntityTypes.SPORELING.get()));
+            props -> new SporelingSpawnEggItem(props, "Nether"), p -> p.spawns(CNBEntityTypes.SPORELING.get()).dispensed(DispenseBehaviorIds.SPAWN_EGG));
 
     // Block Items
     public static final DeferredItem<CinderFurnaceItem> CINDERSHELL_FURNACE = ITEMS.registerItem("cinder_furnace",

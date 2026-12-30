@@ -281,7 +281,7 @@ public class CindershellEntity extends Animal implements GeoEntity, Bucketable, 
             return InteractionResult.SUCCESS;
         } else if (this.hasFurnace()) {
             if (!this.level().isClientSide() && player instanceof ServerPlayer serverPlayer) {
-                serverPlayer.openMenu(this, buf -> {});
+                serverPlayer.openMenu(this);
             }
             return InteractionResult.SUCCESS;
         } else if (this.isFood(item) && !this.getEating()) {

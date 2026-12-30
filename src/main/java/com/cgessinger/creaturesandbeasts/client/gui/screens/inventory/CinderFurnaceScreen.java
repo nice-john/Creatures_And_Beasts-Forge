@@ -4,7 +4,7 @@ import com.cgessinger.creaturesandbeasts.CreaturesAndBeasts;
 import com.cgessinger.creaturesandbeasts.containers.CinderFurnaceContainer;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
-import net.minecraft.client.renderer.RenderPipelines;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.entity.player.Inventory;
@@ -21,12 +21,12 @@ public class CinderFurnaceScreen extends AbstractContainerScreen<CinderFurnaceCo
     }
 
     @Override
-    public void extractBackground(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTicks) {
-        super.extractBackground(graphics, mouseX, mouseY, partialTicks);
+    public void extractBackground(GuiGraphicsExtractor graphics) {
+        super.extractBackground(graphics);
         int x = this.leftPos;
         int y = this.topPos;
-        graphics.blit(RenderPipelines.GUI_TEXTURED, this.texture, x, y, 0.0F, 0.0F, this.imageWidth, this.imageHeight, 256, 256);
+        graphics.blit(GuiPipeline.TEXTURED, this.texture, x, y, 0.0F, 0.0F, this.imageWidth, this.imageHeight, 256, 256);
         int progress = this.menu.getCookingProgress();
-        graphics.blit(RenderPipelines.GUI_TEXTURED, this.texture, x + 79, y + 35, 176.0F, 14.0F, progress + 1, 16, 256, 256);
+        graphics.blit(GuiPipeline.TEXTURED, this.texture, x + 79, y + 35, 176.0F, 14.0F, progress + 1, 16, 256, 256);
     }
 }

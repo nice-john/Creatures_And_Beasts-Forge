@@ -1,5 +1,6 @@
 package com.cgessinger.creaturesandbeasts.items;
 
+import net.minecraft.world.item.component.TypedEntityData;
 import com.cgessinger.creaturesandbeasts.entities.LizardEntity;
 import com.cgessinger.creaturesandbeasts.util.LizardType;
 import net.minecraft.core.BlockPos;
@@ -60,7 +61,7 @@ public class LizardItem extends SpawnEggItem {
                 ? clickedPos
                 : clickedPos.relative(direction);
 
-        EntityType<?> entitytype = getType(itemstack);
+        EntityType<?> entitytype = TypedEntityData.getType(itemstack);
         Entity entity = entitytype.spawn(serverLevel, itemstack, context.getPlayer(), spawnPos,
                 EntitySpawnReason.SPAWN_ITEM_USE, true, !Objects.equals(clickedPos, spawnPos) && direction == Direction.UP);
 
@@ -86,7 +87,7 @@ public class LizardItem extends SpawnEggItem {
             return InteractionResult.FAIL;
         }
 
-        EntityType<?> entitytype = getType(itemstack);
+        EntityType<?> entitytype = TypedEntityData.getType(itemstack);
         Entity entity = entitytype.spawn(serverLevel, itemstack, player, pos, EntitySpawnReason.SPAWN_ITEM_USE, false, false);
         if (entity == null) return InteractionResult.PASS;
 

@@ -5,17 +5,17 @@ plugins {
     id 'idea'
 }
 
-version = '2.0.2'
+version = '2.1.0'
 group = 'com.cgessinger.creaturesandbeasts'
 
 base {
-    archivesName = 'CNB-26.3-neoforge'
+    archivesName = 'CNB-26.4-neoforge'
 }
 
 java.toolchain.languageVersion = JavaLanguageVersion.of(25)
 
 neoForge {
-    version = '26.3.0.113'
+    version = '26.4.1.7-beta'
 
     // GeckoLib 5 injects GeoRenderState into vanilla render states; MDG needs the data file to compile against it.
     interfaceInjectionData.from('interface_injections.json')
@@ -74,8 +74,8 @@ repositories {
 }
 
 dependencies {
-    // GeckoLib 5.5 (NeoForge 26.3); base package is com.geckolib
-    implementation 'com.geckolib:geckolib-neoforge-26.3:5.5.7'
+    // GeckoLib 5.6 (NeoForge 26.4); base package is com.geckolib
+    implementation 'com.geckolib:geckolib-neoforge-26.4:5.6'
 
     implementation 'org.infernalstudios:config:3.0.3'
     packIntoJar 'org.infernalstudios:config:3.0.3'

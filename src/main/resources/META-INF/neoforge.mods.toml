@@ -18,21 +18,21 @@ Creatures and Beasts is a vanilla-style creature mod which fills each biome with
 [[dependencies.cnb]]
     modId = "neoforge"
     type = "required"
-    versionRange = "[26.3.0.113,)"
+    versionRange = "[26.4.1.7-beta,)"
     ordering = "NONE"
     side = "BOTH"
 
 [[dependencies.cnb]]
     modId = "minecraft"
     type = "required"
-    versionRange = "[26.3]"
+    versionRange = "[26.4.1]"
     ordering = "NONE"
     side = "BOTH"
 
 [[dependencies.cnb]]
     modId = "geckolib"
     type = "required"
-    versionRange = "[5.5.7,)"
+    versionRange = "[5.6,)"
     ordering = "BEFORE"
     side = "BOTH"
 

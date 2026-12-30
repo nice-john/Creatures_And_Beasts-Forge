@@ -1,5 +1,10 @@
 package com.cgessinger.creaturesandbeasts.events;
 
+import com.cgessinger.creaturesandbeasts.client.particle.CactemHealParticle;
+import com.cgessinger.creaturesandbeasts.client.particle.MinipadFlowerParticle;
+import com.cgessinger.creaturesandbeasts.init.CNBParticleTypes;
+import net.neoforged.bus.api.IEventBus;
+import net.neoforged.neoforge.client.registries.DependentDeferredRegister;
 import com.cgessinger.creaturesandbeasts.CreaturesAndBeasts;
 import com.cgessinger.creaturesandbeasts.client.entity.model.CactemSpearModel;
 import com.cgessinger.creaturesandbeasts.client.entity.render.CactemRenderer;
@@ -18,7 +23,6 @@ import net.neoforged.api.distmarker.Dist;
 import com.cgessinger.creaturesandbeasts.client.gui.screens.inventory.CinderFurnaceScreen;
 import com.cgessinger.creaturesandbeasts.init.CNBContainerTypes;
 import net.neoforged.neoforge.client.event.EntityRenderersEvent;
-import net.neoforged.neoforge.client.event.RegisterMenuScreensEvent;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
 
@@ -26,19 +30,37 @@ import net.neoforged.fml.common.EventBusSubscriber;
 @EventBusSubscriber(modid = CreaturesAndBeasts.MOD_ID, value = Dist.CLIENT)
 public class ClientEvents {
 
-    @SubscribeEvent
-    public static void onRegisterRenderers(EntityRenderersEvent.RegisterRenderers event) {
-        event.registerEntityRenderer(CNBEntityTypes.LITTLE_GREBE.get(), LittleGrebeRenderer::new);
-        event.registerEntityRenderer(CNBEntityTypes.LIZARD.get(), LizardRenderer::new);
-        event.registerEntityRenderer(CNBEntityTypes.CINDERSHELL.get(), CindershellRenderer::new);
-        event.registerEntityRenderer(CNBEntityTypes.LILYTAD.get(), LilytadRenderer::new);
-        event.registerEntityRenderer(CNBEntityTypes.SPORELING.get(), SporelingRenderer::new);
-        event.registerEntityRenderer(CNBEntityTypes.YETI.get(), YetiRenderer::new);
-        event.registerEntityRenderer(CNBEntityTypes.MINIPAD.get(), MinipadRenderer::new);
-        event.registerEntityRenderer(CNBEntityTypes.END_WHALE.get(), EndWhaleRenderer::new);
-        event.registerEntityRenderer(CNBEntityTypes.CACTEM.get(), CactemRenderer::new);
-        event.registerEntityRenderer(CNBEntityTypes.LIZARD_EGG.get(), manager -> new ThrownItemRenderer<>(manager, 1.0F, true));
-        event.registerEntityRenderer(CNBEntityTypes.THROWN_CACTEM_SPEAR.get(), ThrownCactemSpearRenderer::new);
+    private static final DependentDeferredRegister.EntityRenderers ENTITY_RENDERERS =
+            DependentDeferredRegister.createEntityRenderers(CreaturesAndBeasts.MOD_ID);
+    private static final DependentDeferredRegister.MenuScreen MENU_SCREENS =
+            DependentDeferredRegister.createMenuScreens(CreaturesAndBeasts.MOD_ID);
+    private static final DependentDeferredRegister.ParticleProviders PARTICLE_PROVIDERS =
+            DependentDeferredRegister.createParticleProviders(CreaturesAndBeasts.MOD_ID);
+
+    static {
+        ENTITY_RENDERERS.registerRenderer(CNBEntityTypes.LITTLE_GREBE, LittleGrebeRenderer::new);
+        ENTITY_RENDERERS.registerRenderer(CNBEntityTypes.LIZARD, LizardRenderer::new);
+        ENTITY_RENDERERS.registerRenderer(CNBEntityTypes.CINDERSHELL, CindershellRenderer::new);
+        ENTITY_RENDERERS.registerRenderer(CNBEntityTypes.LILYTAD, LilytadRenderer::new);
+        ENTITY_RENDERERS.registerRenderer(CNBEntityTypes.SPORELING, SporelingRenderer::new);
+        ENTITY_RENDERERS.registerRenderer(CNBEntityTypes.YETI, YetiRenderer::new);
+        ENTITY_RENDERERS.registerRenderer(CNBEntityTypes.MINIPAD, MinipadRenderer::new);
+        ENTITY_RENDERERS.registerRenderer(CNBEntityTypes.END_WHALE, EndWhaleRenderer::new);
+        ENTITY_RENDERERS.registerRenderer(CNBEntityTypes.CACTEM, CactemRenderer::new);
+        ENTITY_RENDERERS.registerRenderer(CNBEntityTypes.LIZARD_EGG, manager -> new ThrownItemRenderer<>(manager, 1.0F, true));
+        ENTITY_RENDERERS.registerRenderer(CNBEntityTypes.THROWN_CACTEM_SPEAR, ThrownCactemSpearRenderer::new);
+        MENU_SCREENS.registerScreen(CNBContainerTypes.CINDER_FURNACE_CONTAINER, CinderFurnaceScreen::new);
+        PARTICLE_PROVIDERS.registerSpriteRegistration(CNBParticleTypes.PINK_MINIPAD_FLOWER, MinipadFlowerParticle.Factory::new);
+        PARTICLE_PROVIDERS.registerSpriteRegistration(CNBParticleTypes.LIGHT_PINK_MINIPAD_FLOWER, MinipadFlowerParticle.Factory::new);
+        PARTICLE_PROVIDERS.registerSpriteRegistration(CNBParticleTypes.YELLOW_MINIPAD_FLOWER, MinipadFlowerParticle.Factory::new);
+        PARTICLE_PROVIDERS.registerSpriteRegistration(CNBParticleTypes.CACTEM_HEAL_PARTICLE, CactemHealParticle.Factory::new);
+    }
+
+    /** Called from the mod constructor on the client only. */
+    public static void register(IEventBus eventBus) {
+        ENTITY_RENDERERS.register(eventBus);
+        MENU_SCREENS.register(eventBus);
+        PARTICLE_PROVIDERS.register(eventBus);
     }
 
     @SubscribeEvent
@@ -46,9 +68,5 @@ public class ClientEvents {
         event.registerLayerDefinition(CactemSpearModel.LAYER_LOCATION, CactemSpearModel::createLayer);
     }
 
-    @SubscribeEvent
-    public static void onRegisterMenuScreens(RegisterMenuScreensEvent event) {
-        event.register(CNBContainerTypes.CINDER_FURNACE_CONTAINER.get(), CinderFurnaceScreen::new);
-    }
 
 }

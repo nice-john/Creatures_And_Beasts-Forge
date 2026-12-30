@@ -1,5 +1,6 @@
 package com.cgessinger.creaturesandbeasts.items;
 
+import net.minecraft.world.item.component.TypedEntityData;
 import com.cgessinger.creaturesandbeasts.entities.SporelingEntity;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -54,7 +55,7 @@ public class SporelingSpawnEggItem extends SpawnEggItem {
                 ? clickedPos
                 : clickedPos.relative(direction);
 
-        EntityType<?> entitytype = getType(itemstack);
+        EntityType<?> entitytype = TypedEntityData.getType(itemstack);
         Entity entity = entitytype.spawn(serverLevel, itemstack, context.getPlayer(), spawnPos,
                 EntitySpawnReason.SPAWN_ITEM_USE, true, !Objects.equals(clickedPos, spawnPos) && direction == Direction.UP);
 
@@ -80,7 +81,7 @@ public class SporelingSpawnEggItem extends SpawnEggItem {
             return InteractionResult.FAIL;
         }
 
-        EntityType<?> entitytype = getType(itemstack);
+        EntityType<?> entitytype = TypedEntityData.getType(itemstack);
         Entity entity = entitytype.spawn(serverLevel, itemstack, player, pos, EntitySpawnReason.SPAWN_ITEM_USE, false, false);
         if (entity == null) return InteractionResult.PASS;
 
