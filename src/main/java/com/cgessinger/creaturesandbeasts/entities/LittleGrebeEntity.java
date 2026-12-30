@@ -133,7 +133,7 @@ public class LittleGrebeEntity extends Animal implements GeoAnimatable {
     public void aiStep() {
         super.aiStep();
         this.flapSpeed += (this.onGround() ? -1.0F : 4.0F) * 0.3F;
-        this.flapSpeed = Mth.clamp(this.flapSpeed, 0.0F, 1.0F);
+        this.flapSpeed = Math.clamp(this.flapSpeed, 0.0F, 1.0F);
 
         Vec3 vec3 = this.getDeltaMovement();
         if (!this.onGround() && !this.isBaby() && vec3.y < 0.0D) {

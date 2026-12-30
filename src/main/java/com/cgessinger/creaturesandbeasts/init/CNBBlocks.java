@@ -1,5 +1,6 @@
 package com.cgessinger.creaturesandbeasts.init;
 
+import net.minecraft.world.level.block.sounds.BlockSoundSets;
 import com.cgessinger.creaturesandbeasts.CreaturesAndBeasts;
 import com.cgessinger.creaturesandbeasts.blocks.CinderFurnaceBlock;
 import com.cgessinger.creaturesandbeasts.blocks.LizardEggBlock;
@@ -12,7 +13,6 @@ import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.FlowerBlock;
 import net.minecraft.world.level.block.FlowerPotBlock;
-import net.minecraft.world.level.block.SoundType;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 
 import java.util.function.Function;
@@ -22,7 +22,7 @@ public class CNBBlocks {
     // Pink Waterlily
     public static final FlowerBlock PINK_WATERLILY_BLOCK = register("pink_waterlily_block",
             props -> new FlowerBlock(MobEffects.INSTANT_HEALTH, 5, props),
-            BlockBehaviour.Properties.of().noCollision().instabreak().sound(SoundType.GRASS));
+            BlockBehaviour.Properties.of().noCollision().instabreak().sound(BlockSoundSets.GRASS));
     public static final FlowerPotBlock POTTED_PINK_WATERLILY = register("potted_pink_waterlily",
             props -> new FlowerPotBlock(PINK_WATERLILY_BLOCK, props),
             BlockBehaviour.Properties.of().instabreak().noOcclusion());
@@ -30,7 +30,7 @@ public class CNBBlocks {
     // Light Pink Waterlily
     public static final FlowerBlock LIGHT_PINK_WATERLILY_BLOCK = register("light_pink_waterlily_block",
             props -> new FlowerBlock(MobEffects.INSTANT_HEALTH, 5, props),
-            BlockBehaviour.Properties.of().noCollision().instabreak().sound(SoundType.GRASS));
+            BlockBehaviour.Properties.of().noCollision().instabreak().sound(BlockSoundSets.GRASS));
     public static final FlowerPotBlock POTTED_LIGHT_PINK_WATERLILY = register("potted_light_pink_waterlily",
             props -> new FlowerPotBlock(LIGHT_PINK_WATERLILY_BLOCK, props),
             BlockBehaviour.Properties.of().instabreak().noOcclusion());
@@ -38,7 +38,7 @@ public class CNBBlocks {
     // Yellow Waterlily
     public static final FlowerBlock YELLOW_WATERLILY_BLOCK = register("yellow_waterlily_block",
             props -> new FlowerBlock(MobEffects.INSTANT_HEALTH, 5, props),
-            BlockBehaviour.Properties.of().noCollision().instabreak().sound(SoundType.GRASS));
+            BlockBehaviour.Properties.of().noCollision().instabreak().sound(BlockSoundSets.GRASS));
     public static final FlowerPotBlock POTTED_YELLOW_WATERLILY = register("potted_yellow_waterlily",
             props -> new FlowerPotBlock(YELLOW_WATERLILY_BLOCK, props),
             BlockBehaviour.Properties.of().instabreak().noOcclusion());

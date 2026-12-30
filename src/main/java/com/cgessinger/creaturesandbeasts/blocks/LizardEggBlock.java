@@ -1,5 +1,6 @@
 package com.cgessinger.creaturesandbeasts.blocks;
 
+import net.minecraft.world.level.block.sounds.BlockSoundSets;
 import com.cgessinger.creaturesandbeasts.entities.LizardEntity;
 import com.cgessinger.creaturesandbeasts.init.CNBEntityTypes;
 import com.cgessinger.creaturesandbeasts.init.CNBLizardTypes;
@@ -19,7 +20,6 @@ import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.LevelReader;
 import net.minecraft.world.level.block.Block;
-import net.minecraft.world.level.block.SoundType;
 import net.minecraft.world.level.block.SupportType;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockBehaviour;
@@ -38,7 +38,7 @@ public class LizardEggBlock extends Block {
     public static BlockBehaviour.Properties eggProperties() {
         return BlockBehaviour.Properties.of().mapColor(MapColor.SAND)
                 .strength(0.5F)
-                .sound(SoundType.METAL)
+                .sound(BlockSoundSets.METAL)
                 .randomTicks()
                 .noOcclusion();
     }

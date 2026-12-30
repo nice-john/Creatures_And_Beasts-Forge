@@ -1,5 +1,13 @@
 package com.cgessinger.creaturesandbeasts;
 
+import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.entity.Entity;
+import net.minecraft.resources.ResourceKey;
+import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.core.Registry;
+import net.minecraft.client.renderer.entity.EntityRendererProvider;
+import net.minecraft.client.core.registries.ClientRegistries;
+import net.minecraft.client.core.registries.BuiltInClientRegistries;
 import com.cgessinger.creaturesandbeasts.client.CNBClient;
 import com.cgessinger.creaturesandbeasts.client.entity.model.CactemSpearModel;
 import com.cgessinger.creaturesandbeasts.client.entity.render.*;
@@ -11,7 +19,6 @@ import net.fabricmc.api.Environment;
 import net.fabricmc.fabric.api.client.particle.v1.FabricSpriteSet;
 import net.fabricmc.fabric.api.client.particle.v1.ParticleProviderRegistry;
 import net.fabricmc.fabric.api.client.rendering.v1.ModelLayerRegistry;
-import net.fabricmc.fabric.api.client.rendering.v1.EntityRendererRegistry;
 import net.minecraft.client.renderer.entity.ThrownItemRenderer;
 import com.cgessinger.creaturesandbeasts.client.particle.CactemHealParticle;
 import com.cgessinger.creaturesandbeasts.client.particle.MinipadFlowerParticle;
@@ -22,18 +29,18 @@ public class CreaturesAndBeastsClient implements ClientModInitializer {
     @Override
     public void onInitializeClient() {
         // ── Entity renderers ─────────────────────────────────────────────────
-        EntityRendererRegistry.register(CNBEntityTypes.LITTLE_GREBE, LittleGrebeRenderer::new);
-        EntityRendererRegistry.register(CNBEntityTypes.LIZARD,       LizardRenderer::new);
-        EntityRendererRegistry.register(CNBEntityTypes.CINDERSHELL,  CindershellRenderer::new);
-        EntityRendererRegistry.register(CNBEntityTypes.LILYTAD,      LilytadRenderer::new);
-        EntityRendererRegistry.register(CNBEntityTypes.SPORELING,    SporelingRenderer::new);
-        EntityRendererRegistry.register(CNBEntityTypes.YETI,         YetiRenderer::new);
-        EntityRendererRegistry.register(CNBEntityTypes.MINIPAD,      MinipadRenderer::new);
-        EntityRendererRegistry.register(CNBEntityTypes.END_WHALE,    EndWhaleRenderer::new);
-        EntityRendererRegistry.register(CNBEntityTypes.CACTEM,       CactemRenderer::new);
-        EntityRendererRegistry.register(CNBEntityTypes.LIZARD_EGG,
+        renderer(CNBEntityTypes.LITTLE_GREBE, LittleGrebeRenderer::new);
+        renderer(CNBEntityTypes.LIZARD,       LizardRenderer::new);
+        renderer(CNBEntityTypes.CINDERSHELL,  CindershellRenderer::new);
+        renderer(CNBEntityTypes.LILYTAD,      LilytadRenderer::new);
+        renderer(CNBEntityTypes.SPORELING,    SporelingRenderer::new);
+        renderer(CNBEntityTypes.YETI,         YetiRenderer::new);
+        renderer(CNBEntityTypes.MINIPAD,      MinipadRenderer::new);
+        renderer(CNBEntityTypes.END_WHALE,    EndWhaleRenderer::new);
+        renderer(CNBEntityTypes.CACTEM,       CactemRenderer::new);
+        renderer(CNBEntityTypes.LIZARD_EGG,
                 ctx -> new ThrownItemRenderer<>(ctx, 1.0F, true));
-        EntityRendererRegistry.register(CNBEntityTypes.THROWN_CACTEM_SPEAR,
+        renderer(CNBEntityTypes.THROWN_CACTEM_SPEAR,
                 ThrownCactemSpearRenderer::new);
 
         // ── Model layers ─────────────────────────────────────────────────────
@@ -57,5 +64,10 @@ public class CreaturesAndBeastsClient implements ClientModInitializer {
 
         // ── Misc client setup ────────────────────────────────────────────────
         CNBClient.init();
+    }
+
+    private static <E extends Entity> void renderer(EntityType<E> type, EntityRendererProvider<E> provider) {
+        Registry.register(BuiltInClientRegistries.ENTITY_RENDERER,
+                ResourceKey.create(ClientRegistries.ENTITY_RENDERER, BuiltInRegistries.ENTITY_TYPE.getKey(type)), provider);
     }
 }

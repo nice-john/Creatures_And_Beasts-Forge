@@ -1,5 +1,6 @@
 package com.cgessinger.creaturesandbeasts.init;
 
+import net.minecraft.core.dispenser.DispenseBehaviorIds;
 import com.cgessinger.creaturesandbeasts.CreaturesAndBeasts;
 import com.cgessinger.creaturesandbeasts.items.*;
 import net.minecraft.core.Registry;
@@ -87,26 +88,26 @@ public class CNBItems {
             SpearItem.spearProperties(new Item.Properties().durability(100)));
 
     // Spawn Eggs (26.x: the egg's entity type lives in the SPAWN_EGG-ish component set by Properties#spawnEgg)
-    public static final SpawnEggItem GREBE_SPAWN_EGG       = register("little_grebe_spawn_egg", SpawnEggItem::new, new Item.Properties().spawnEgg(CNBEntityTypes.LITTLE_GREBE));
-    public static final SpawnEggItem CINDERSHELL_SPAWN_EGG = register("cindershell_spawn_egg",  SpawnEggItem::new, new Item.Properties().spawnEgg(CNBEntityTypes.CINDERSHELL));
-    public static final SpawnEggItem LILYTAD_SPAWN_EGG     = register("lilytad_spawn_egg",      SpawnEggItem::new, new Item.Properties().spawnEgg(CNBEntityTypes.LILYTAD));
-    public static final SpawnEggItem YETI_SPAWN_EGG        = register("yeti_spawn_egg",         SpawnEggItem::new, new Item.Properties().spawnEgg(CNBEntityTypes.YETI));
-    public static final SpawnEggItem MINIPAD_SPAWN_EGG     = register("minipad_spawn_egg",      SpawnEggItem::new, new Item.Properties().spawnEgg(CNBEntityTypes.MINIPAD));
-    public static final SpawnEggItem LIZARD_SPAWN_EGG      = register("lizard_spawn_egg",       SpawnEggItem::new, new Item.Properties().spawnEgg(CNBEntityTypes.LIZARD));
-    public static final SpawnEggItem END_WHALE_SPAWN_EGG   = register("end_whale_spawn_egg",    SpawnEggItem::new, new Item.Properties().spawnEgg(CNBEntityTypes.END_WHALE));
-    public static final SpawnEggItem CACTEM_SPAWN_EGG      = register("cactem_spawn_egg",       SpawnEggItem::new, new Item.Properties().spawnEgg(CNBEntityTypes.CACTEM));
+    public static final SpawnEggItem GREBE_SPAWN_EGG       = register("little_grebe_spawn_egg", SpawnEggItem::new, new Item.Properties().spawns(CNBEntityTypes.LITTLE_GREBE).dispensed(DispenseBehaviorIds.SPAWN_EGG));
+    public static final SpawnEggItem CINDERSHELL_SPAWN_EGG = register("cindershell_spawn_egg",  SpawnEggItem::new, new Item.Properties().spawns(CNBEntityTypes.CINDERSHELL).dispensed(DispenseBehaviorIds.SPAWN_EGG));
+    public static final SpawnEggItem LILYTAD_SPAWN_EGG     = register("lilytad_spawn_egg",      SpawnEggItem::new, new Item.Properties().spawns(CNBEntityTypes.LILYTAD).dispensed(DispenseBehaviorIds.SPAWN_EGG));
+    public static final SpawnEggItem YETI_SPAWN_EGG        = register("yeti_spawn_egg",         SpawnEggItem::new, new Item.Properties().spawns(CNBEntityTypes.YETI).dispensed(DispenseBehaviorIds.SPAWN_EGG));
+    public static final SpawnEggItem MINIPAD_SPAWN_EGG     = register("minipad_spawn_egg",      SpawnEggItem::new, new Item.Properties().spawns(CNBEntityTypes.MINIPAD).dispensed(DispenseBehaviorIds.SPAWN_EGG));
+    public static final SpawnEggItem LIZARD_SPAWN_EGG      = register("lizard_spawn_egg",       SpawnEggItem::new, new Item.Properties().spawns(CNBEntityTypes.LIZARD).dispensed(DispenseBehaviorIds.SPAWN_EGG));
+    public static final SpawnEggItem END_WHALE_SPAWN_EGG   = register("end_whale_spawn_egg",    SpawnEggItem::new, new Item.Properties().spawns(CNBEntityTypes.END_WHALE).dispensed(DispenseBehaviorIds.SPAWN_EGG));
+    public static final SpawnEggItem CACTEM_SPAWN_EGG      = register("cactem_spawn_egg",       SpawnEggItem::new, new Item.Properties().spawns(CNBEntityTypes.CACTEM).dispensed(DispenseBehaviorIds.SPAWN_EGG));
 
     // Lizard type spawn items
-    public static final LizardItem LIZARD_ITEM_DESERT   = register("lizard_item_desert",   props -> new LizardItem(CNBLizardTypes.DESERT, props),   new Item.Properties().spawnEgg(CNBEntityTypes.LIZARD));
-    public static final LizardItem LIZARD_ITEM_DESERT_2 = register("lizard_item_desert_2", props -> new LizardItem(CNBLizardTypes.DESERT_2, props), new Item.Properties().spawnEgg(CNBEntityTypes.LIZARD));
-    public static final LizardItem LIZARD_ITEM_JUNGLE   = register("lizard_item_jungle",   props -> new LizardItem(CNBLizardTypes.JUNGLE, props),   new Item.Properties().spawnEgg(CNBEntityTypes.LIZARD));
-    public static final LizardItem LIZARD_ITEM_JUNGLE_2 = register("lizard_item_jungle_2", props -> new LizardItem(CNBLizardTypes.JUNGLE_2, props), new Item.Properties().spawnEgg(CNBEntityTypes.LIZARD));
-    public static final LizardItem LIZARD_ITEM_MUSHROOM = register("lizard_item_mushroom", props -> new LizardItem(CNBLizardTypes.MUSHROOM, props), new Item.Properties().spawnEgg(CNBEntityTypes.LIZARD));
+    public static final LizardItem LIZARD_ITEM_DESERT   = register("lizard_item_desert",   props -> new LizardItem(CNBLizardTypes.DESERT, props),   new Item.Properties().spawns(CNBEntityTypes.LIZARD).dispensed(DispenseBehaviorIds.SPAWN_EGG));
+    public static final LizardItem LIZARD_ITEM_DESERT_2 = register("lizard_item_desert_2", props -> new LizardItem(CNBLizardTypes.DESERT_2, props), new Item.Properties().spawns(CNBEntityTypes.LIZARD).dispensed(DispenseBehaviorIds.SPAWN_EGG));
+    public static final LizardItem LIZARD_ITEM_JUNGLE   = register("lizard_item_jungle",   props -> new LizardItem(CNBLizardTypes.JUNGLE, props),   new Item.Properties().spawns(CNBEntityTypes.LIZARD).dispensed(DispenseBehaviorIds.SPAWN_EGG));
+    public static final LizardItem LIZARD_ITEM_JUNGLE_2 = register("lizard_item_jungle_2", props -> new LizardItem(CNBLizardTypes.JUNGLE_2, props), new Item.Properties().spawns(CNBEntityTypes.LIZARD).dispensed(DispenseBehaviorIds.SPAWN_EGG));
+    public static final LizardItem LIZARD_ITEM_MUSHROOM = register("lizard_item_mushroom", props -> new LizardItem(CNBLizardTypes.MUSHROOM, props), new Item.Properties().spawns(CNBEntityTypes.LIZARD).dispensed(DispenseBehaviorIds.SPAWN_EGG));
 
     public static final SporelingSpawnEggItem SPORELING_OVERWORLD_EGG = register("sporeling_overworld_egg",
-            props -> new SporelingSpawnEggItem("Overworld", props), new Item.Properties().spawnEgg(CNBEntityTypes.SPORELING));
+            props -> new SporelingSpawnEggItem("Overworld", props), new Item.Properties().spawns(CNBEntityTypes.SPORELING).dispensed(DispenseBehaviorIds.SPAWN_EGG));
     public static final SporelingSpawnEggItem SPORELING_NETHER_EGG = register("sporeling_nether_egg",
-            props -> new SporelingSpawnEggItem("Nether", props), new Item.Properties().spawnEgg(CNBEntityTypes.SPORELING));
+            props -> new SporelingSpawnEggItem("Nether", props), new Item.Properties().spawns(CNBEntityTypes.SPORELING).dispensed(DispenseBehaviorIds.SPAWN_EGG));
 
     // Block Items
     public static final CinderFurnaceItem CINDERSHELL_FURNACE = registerBlockItem("cinder_furnace",

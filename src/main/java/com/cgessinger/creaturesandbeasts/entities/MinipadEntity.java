@@ -1,5 +1,6 @@
 package com.cgessinger.creaturesandbeasts.entities;
 
+import net.minecraft.world.entity.ai.control.StandardLookControl;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.storage.ValueOutput;
 import net.minecraft.world.level.storage.ValueInput;
@@ -30,7 +31,6 @@ import net.minecraft.world.entity.EntitySpawnReason;
 import net.minecraft.world.entity.SpawnGroupData;
 import net.minecraft.world.entity.ai.attributes.AttributeSupplier;
 import net.minecraft.world.entity.ai.attributes.Attributes;
-import net.minecraft.world.entity.ai.control.LookControl;
 import net.minecraft.world.entity.ai.goal.FloatGoal;
 import net.minecraft.world.entity.ai.goal.LookAtPlayerGoal;
 import net.minecraft.world.entity.ai.goal.PanicGoal;
@@ -81,7 +81,7 @@ public class MinipadEntity extends Animal implements net.minecraft.world.entity.
         this.shearedTimer = 0;
         this.setPathfindingMalus(PathType.WATER, 0.0F);
 
-        this.lookControl = new LookControl(this) {
+        this.lookControl = new StandardLookControl(this) {
             @Override
             public void tick() {
                 if (MinipadEntity.this.shouldLookAround()) {

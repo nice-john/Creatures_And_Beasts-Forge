@@ -1,5 +1,6 @@
 package com.cgessinger.creaturesandbeasts.entities;
 
+import net.minecraft.world.entity.ai.control.StandardLookControl;
 import net.minecraft.world.level.storage.ValueOutput;
 import net.minecraft.world.level.storage.ValueInput;
 import com.cgessinger.creaturesandbeasts.entities.ai.FindWaterOneDeepGoal;
@@ -28,7 +29,6 @@ import net.minecraft.world.entity.EntitySpawnReason;
 import net.minecraft.world.entity.SpawnGroupData;
 import net.minecraft.world.entity.ai.attributes.AttributeSupplier;
 import net.minecraft.world.entity.ai.attributes.Attributes;
-import net.minecraft.world.entity.ai.control.LookControl;
 import net.minecraft.world.entity.ai.goal.LookAtPlayerGoal;
 import net.minecraft.world.entity.ai.goal.PanicGoal;
 import net.minecraft.world.entity.ai.goal.RandomLookAroundGoal;
@@ -71,7 +71,7 @@ public class LilytadEntity extends Animal implements net.minecraft.world.entity.
         super(type, worldIn);
         this.shearedTimer = 0;
 
-        this.lookControl = new LookControl(this) {
+        this.lookControl = new StandardLookControl(this) {
             @Override
             public void tick() {
                 LilytadEntity lilytad = (LilytadEntity) this.mob;

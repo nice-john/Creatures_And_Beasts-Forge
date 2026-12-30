@@ -1,5 +1,6 @@
 package com.cgessinger.creaturesandbeasts.entities;
 
+import net.minecraft.world.entity.ai.control.StandardLookControl;
 import net.minecraft.world.level.storage.ValueOutput;
 import net.minecraft.world.level.storage.ValueInput;
 import com.cgessinger.creaturesandbeasts.init.CNBSoundEvents;
@@ -30,7 +31,6 @@ import net.minecraft.world.entity.ai.attributes.AttributeSupplier;
 import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.entity.ai.control.BodyRotationControl;
 import net.minecraft.world.entity.ai.control.FlyingMoveControl;
-import net.minecraft.world.entity.ai.control.LookControl;
 import net.minecraft.world.entity.ai.goal.Goal;
 import net.minecraft.world.entity.ai.navigation.FlyingPathNavigation;
 import net.minecraft.world.entity.ai.navigation.PathNavigation;
@@ -168,7 +168,7 @@ public class EndWhaleEntity extends TamableAnimal implements GeoAnimatable {
     protected void clampRotation(Entity rider) {
         rider.setYBodyRot(this.getYRot());
         float f = Mth.wrapDegrees(rider.getYRot() - this.getYRot());
-        float f1 = Mth.clamp(f, -90.0F, 90.0F);
+        float f1 = Math.clamp(f, -90.0F, 90.0F);
         rider.yRotO += f1 - f;
         rider.setYRot(rider.getYRot() + f1 - f);
         rider.setYHeadRot(rider.getYRot());
@@ -353,7 +353,7 @@ public class EndWhaleEntity extends TamableAnimal implements GeoAnimatable {
 
     public boolean isFlying() { return true; }
     @Override public boolean causeFallDamage(double a, float b, DamageSource c) { return false; }
-    @Override protected void checkFallDamage(double a, boolean b, BlockState c, BlockPos d) {}
+    @Override protected void checkFallDamage(boolean b, BlockState c, BlockPos d) {}
 
     /**
      * Default {@code Mob.getMaxSpawnClusterSize} is 4; vanilla pack-spawn caps any
@@ -401,7 +401,7 @@ public class EndWhaleEntity extends TamableAnimal implements GeoAnimatable {
 
 // ---------------- Controls/Goals ----------------
 
-    static class EndWhaleLookControl extends LookControl {
+    static class EndWhaleLookControl extends StandardLookControl {
         private final EndWhaleEntity endWhale;
         public EndWhaleLookControl(EndWhaleEntity endWhale) {
             super(endWhale);

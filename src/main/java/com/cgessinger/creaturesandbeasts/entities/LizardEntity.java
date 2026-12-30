@@ -1,5 +1,6 @@
 package com.cgessinger.creaturesandbeasts.entities;
 
+import net.minecraft.world.entity.ai.control.StandardLookControl;
 import net.minecraft.world.level.storage.ValueOutput;
 import net.minecraft.world.level.storage.ValueInput;
 import com.cgessinger.creaturesandbeasts.blocks.LizardEggBlock;
@@ -41,7 +42,6 @@ import net.minecraft.world.entity.EntitySpawnReason;
 import net.minecraft.world.entity.SpawnGroupData;
 import net.minecraft.world.entity.ai.attributes.AttributeSupplier;
 import net.minecraft.world.entity.ai.attributes.Attributes;
-import net.minecraft.world.entity.ai.control.LookControl;
 import net.minecraft.world.entity.ai.goal.BreedGoal;
 import net.minecraft.world.entity.ai.goal.FloatGoal;
 import net.minecraft.world.entity.ai.goal.LookAtPlayerGoal;
@@ -96,7 +96,7 @@ public class LizardEntity extends Animal implements GeoAnimatable, Netable {
     public LizardEntity(EntityType<? extends LizardEntity> entityType, Level level) {
         super(entityType, level);
 
-        this.lookControl = new LookControl(this) {
+        this.lookControl = new StandardLookControl(this) {
             @Override
             public void tick() {
                 LizardEntity lizard = (LizardEntity) this.mob;

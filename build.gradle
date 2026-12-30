@@ -1,13 +1,13 @@
 plugins {
     // 26.x is unobfuscated: the non-remapping Loom plugin id replaces 'fabric-loom'.
-    id 'net.fabricmc.fabric-loom' version '1.17.21'
+    id 'net.fabricmc.fabric-loom' version '1.20.2'
     id 'maven-publish'
 }
 
-version = '2.0.2'
+version = '2.1.0'
 group = 'com.cgessinger.creaturesandbeasts'
 base {
-    archivesName = "CNB-26.3-fabric"
+    archivesName = "CNB-26.4-fabric"
 }
 
 // Loom needs an explicit pointer to the access widener; the fabric.mod.json
@@ -33,18 +33,18 @@ repositories {
 }
 
 dependencies {
-    minecraft "com.mojang:minecraft:26.3"
+    minecraft "com.mojang:minecraft:26.4.1"
     // No mappings line: 26.x ships unobfuscated, so mod dependencies are plain
     // implementation (no modImplementation remapping).
-    implementation "net.fabricmc:fabric-loader:0.19.5"
-    implementation "net.fabricmc.fabric-api:fabric-api:0.166.2+26.3"
+    implementation "net.fabricmc:fabric-loader:0.20.1"
+    implementation "net.fabricmc.fabric-api:fabric-api:0.170.1+26.4.1"
 
     // GeckoLib 5 for Fabric 26.3 (group moved from software.bernie.geckolib to com.geckolib).
-    implementation "com.geckolib:geckolib-fabric-26.3:${geckolib_version}"
+    implementation "com.geckolib:geckolib-fabric-26.4:${geckolib_version}"
 
-    // Night Config Ã¢â‚¬â€œ TOML for our simple config.
+    // Night Config ÃƒÂ¢Ã¢â€šÂ¬Ã¢â‚¬Å“ TOML for our simple config.
     // The toml artifact contains only the TOML codec; CommentedFileConfig lives in
-    // :core. We must `include` both Ã¢â‚¬â€ Loom's include directive only jar-in-jars
+    // :core. We must `include` both ÃƒÂ¢Ã¢â€šÂ¬Ã¢â‚¬Â Loom's include directive only jar-in-jars
     // the literally listed artifact, not its transitive dependencies, so omitting
     // :core works in dev (where the gradle classpath provides it) but throws
     // NoClassDefFoundError at runtime in a published jar.
