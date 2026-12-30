@@ -1,9 +1,7 @@
 {
-  "conditions": [
-    {
-      "condition": "neoforge:loot_table_id",
-      "loot_table_id": "cnb:entities/cindershell"
-    }
-  ],
+  "condition": {
+    "type": "neoforge:loot_table_id",
+    "loot_table_id": "cnb:entities/cindershell"
+  },
   "type": "cnb:nether_bridge_loot_modifier"
 }
